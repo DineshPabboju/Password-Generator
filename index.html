@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Password Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #1a1f35 0%, #0f172a 100%);
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      background: rgba(30, 41, 59, 0.95);
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      width: 400px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .length-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    button {
+      margin: 0.75rem 0;
+      padding: 12px;
+      width: 90%;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input[type="number"] {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      text-align: center;
+      font-size: 1.25rem;
+      width: 100px;
+    }
+
+    input[type="text"] {
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: 'Consolas', monospace;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+
+    button {
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 14px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .options {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      margin: 0.75rem 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .options label:hover {
+      opacity: 0.8;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      accent-color: #3b82f6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🔐 Password Generator</h1>
+
+    <label>Password Length:</label>
+    <input type="number" id="length" value="12" min="4" max="50">
+
+    <div class="options">
+      <label><input type="checkbox" id="lower" checked> Lowercase</label>
+      <label><input type="checkbox" id="upper" checked> Uppercase</label>
+      <label><input type="checkbox" id="digits" checked> Digits</label>
+      <label><input type="checkbox" id="symbols"> Symbols</label>
+    </div>
+
+    <button onclick="generate()">Generate Password</button>
+    <input type="text" id="result" readonly placeholder="Your password will appear here">
+  </div>
+
+  <script>
+    async function generate() {
+      const length = document.getElementById("length").value;
+      const lower = document.getElementById("lower").checked;
+      const upper = document.getElementById("upper").checked;
+      const digits = document.getElementById("digits").checked;
+      const symbols = document.getElementById("symbols").checked;
+
+      try {
+        const password = await window.pywebview.api.generate({
+          length, lower, upper, digits, symbols
+        });
+        document.getElementById("result").value = password;
+      } catch (error) {
+        alert("Error generating password: " + error);
+      }
+    }
+  </script>
+</body>
+
+</html>
+</div>
+</div>
+
+<script>
+  async function generate() {
+    const length = document.getElementById("length").value;
+    const lower = document.getElementById("lower").checked;
+    const upper = document.getElementById("upper").checked;
+    const digits = document.getElementById("digits").checked;
+    const symbols = document.getElementById("symbols").checked;
+
+    try {
+      const password = await window.pywebview.api.generate({
+        length, lower, upper, digits, symbols
+      });
+      document.getElementById("result").value = password;
+    } catch (error) {
+      alert("Error generating password: " + error);
+    }
+  }
