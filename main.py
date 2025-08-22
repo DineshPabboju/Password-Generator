@@ -1,3 +1,5 @@
+#Install pywebview - run this command -> pip install pywebview
+
 import webview
 import random
 import string
